@@ -40,7 +40,6 @@ class HeartsWindow(Adw.ApplicationWindow):
 
         self.board.on_change = self._refresh
         self.board.on_warning = self._on_warning
-        self.board.on_trick_shown = self._on_trick_complete
         self.board.on_round_shown = self._on_round_complete
         self.board.on_game_shown = self._on_game_complete
         self.board.connect("selection-changed", self._on_selection_changed)
@@ -78,9 +77,9 @@ class HeartsWindow(Adw.ApplicationWindow):
         # Routed through the board first, not straight to the toast/status
         # handlers below -- it queues these as animation events (a card
         # slide, a pause on a completed trick, ...) and calls back into
-        # on_trick_shown/on_round_shown/on_game_shown once each is actually
-        # visible, rather than the instant the (synchronous, unpaced)
-        # engine resolves it.
+        # on_round_shown/on_game_shown once each is actually visible,
+        # rather than the instant the (synchronous, unpaced) engine
+        # resolves it.
         game.on_round_start.append(self.board.handle_round_start)
         game.on_pass_complete.append(self.board.handle_pass_complete)
         game.on_card_played.append(self.board.handle_card_played)
@@ -94,9 +93,6 @@ class HeartsWindow(Adw.ApplicationWindow):
         self._refresh()
 
     # -- game event callbacks ----------------------------------------------
-
-    def _on_trick_complete(self, trick, winner) -> None:
-        self._toast(f"{_SEAT_NAMES[winner]} won the trick")
 
     def _on_round_complete(self, scores: dict) -> None:
         shooter = next((seat for seat, value in scores.items() if value < 0), None)

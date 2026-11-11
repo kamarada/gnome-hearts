@@ -100,7 +100,6 @@ class BoardWidget(Gtk.DrawingArea):
 
         self.on_change: callable = lambda: None
         self.on_warning: callable = lambda message: None
-        self.on_trick_shown: callable = lambda trick, winner: None
         self.on_round_shown: callable = lambda scores: None
         self.on_game_shown: callable = lambda winner: None
 
@@ -281,7 +280,6 @@ class BoardWidget(Gtk.DrawingArea):
             _, trick, winner = event
             self._pending_collect = (trick, winner)
             self._pause_until = now + _TRICK_PAUSE_MS
-            self.on_trick_shown(trick, winner)
         elif kind == "round_done":
             _, scores = event
             self._round_point_cards = self._game.round_point_cards()
